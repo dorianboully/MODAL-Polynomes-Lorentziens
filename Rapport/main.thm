@@ -1,0 +1,138 @@
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{1.{1}}{Log-concavité}}{3}{theorem.1.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{2.{1}}{Polynôme hyperbolique}}{3}{theorem.2.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{2.{2}}{}}{4}{theorem.2.2}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{1}{}}{4}{proof.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{2.{3}}{Continuité des racines}}{4}{theorem.2.3}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{2}{}}{4}{proof.2}%
+\defcounter {refsection}{0}\relax 
+\contentsline {remark}{{Remarque}{1}{}}{5}{remark.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{2.{4}}{}}{5}{theorem.2.4}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{2.{5}}{Opérations préservant la stabilité}}{6}{theorem.2.5}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{3}{}}{6}{proof.3}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{2.{6}}{}}{6}{theorem.2.6}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{4}{}}{6}{proof.4}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{2.{7}}{\cite {borcea2008negative}}}{7}{theorem.2.7}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{2.{8}}{\cite {Nuij_1968}}}{7}{theorem.2.8}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{2.{9}}{}}{7}{theorem.2.9}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{2.{10}}{Hurwitz}}{7}{theorem.2.10}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{5}{}}{7}{proof.5}%
+\defcounter {refsection}{0}\relax 
+\contentsline {corollary}{{Corollaire}{2.{11}}{}}{7}{theorem.2.11}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{6}{}}{8}{proof.6}%
+\defcounter {refsection}{0}\relax 
+\contentsline {example}{{Exemple}{2.{12}}{}}{8}{theorem.2.12}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{3.{1}}{}}{8}{theorem.3.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proposition}{{Proposition}{3.{2}}{}}{9}{theorem.3.2}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{7}{}}{9}{proof.7}%
+\defcounter {refsection}{0}\relax 
+\contentsline {example}{{Exemple}{3.{3}}{Fondamental}}{9}{theorem.3.3}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{3.{4}}{}}{10}{theorem.3.4}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{8}{}}{10}{proof.8}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{3.{5}}{\cite {brändén2021lorentzian}}}{11}{theorem.3.5}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proposition}{{Proposition}{3.{6}}{}}{11}{theorem.3.6}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{9}{}}{11}{proof.9}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{3.{7}}{}}{11}{theorem.3.7}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{10}{}}{11}{proof.10}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{3.{8}}{}}{12}{theorem.3.8}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{11}{}}{12}{proof.11}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proposition}{{Proposition}{3.{9}}{}}{12}{theorem.3.9}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{1}}{Matroïde}}{12}{theorem.4.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {example}{{Exemple}{4.{2}}{}}{13}{theorem.4.2}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{3}}{Dépendants, circuits, bases}}{13}{theorem.4.3}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{4.{4}}{\'Echange}}{13}{theorem.4.4}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{12}{}}{13}{proof.12}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{4.{5}}{}}{13}{theorem.4.5}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proposition}{{Proposition}{4.{6}}{}}{14}{theorem.4.6}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{13}{}}{14}{proof.13}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{7}}{Rang d'un matroïde}}{14}{theorem.4.7}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{8}}{}}{14}{theorem.4.8}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{4.{9}}{Matroïde de rang $2$}}{14}{theorem.4.9}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{14}{}}{14}{proof.14}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{10}}{Restriction et contraction}}{14}{theorem.4.10}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{11}}{Matroïde graphique}}{15}{theorem.4.11}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{15}{}}{15}{proof.15}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{12}}{Polynôme générateur des bases}}{16}{theorem.4.12}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{4.{13}}{}}{16}{theorem.4.13}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{16}{}}{16}{proof.16}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{4.{14}}{Polynôme homogène multivarié de Tutte}}{17}{theorem.4.14}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{4.{15}}{}}{17}{theorem.4.15}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{4.{16}}{}}{17}{theorem.4.16}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{17}{}}{17}{proof.17}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{18}{}}{18}{proof.18}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{4.{17}}{Conjecture de Mason}}{21}{theorem.4.17}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{19}{}}{21}{proof.19}%
+\defcounter {refsection}{0}\relax 
+\contentsline {corollary}{{Corollaire}{4.{18}}{Application au cas des graphes}}{21}{theorem.4.18}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve}{20}{}}{21}{proof.20}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{5.{1}}{}}{22}{theorem.5.1}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{5.{2}}{Holtz}}{22}{theorem.5.2}%
+\defcounter {refsection}{0}\relax 
+\contentsline {theorem}{{Théorème}{5.{3}}{}}{22}{theorem.5.3}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{5.{4}}{\cite {brändén2021lorentzian}}}{22}{theorem.5.4}%
+\defcounter {refsection}{0}\relax 
+\contentsline {definition}{{Définition}{5.{5}}{}}{22}{theorem.5.5}%
+\defcounter {refsection}{0}\relax 
+\contentsline {lemma}{{Lemme}{5.{6}}{}}{23}{theorem.5.6}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proposition}{{Proposition}{5.{7}}{}}{23}{theorem.5.7}%
+\defcounter {refsection}{0}\relax 
+\contentsline {proof}{{Preuve du \thref {mmatrice lorentzien}}{21}{}}{23}{proof.21}%

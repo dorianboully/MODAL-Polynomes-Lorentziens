@@ -1,0 +1,107 @@
+\section{M-matrices et polynômes lorentziens}
+Soit $A = (a_{ij}) \in \M_n(\R)$ avec $a_ij \leq 0$ pour $i\neq j$. Les conditions suivantes sont équivalentes \cite{mmatrices}:
+\begin{enumerate}
+    \item $\forall \lambda \in \Sp(A)\setminus\left\{ 0 \right\}, \quad \Re(\lambda) > 0$
+    \item Tous les mineurs principaux de $A$ sont $\geq 0$.
+    \item $\forall \varepsilon >0, \quad A + \varepsilon I_n$ est inversible.
+    \item $\det(xI_n + A)$ est un polynôme à coefficients positifs.
+\end{enumerate}
+
+\begin{definition}
+    La matrice $A$ est appelée M-matrice si $a_{ij} \leq 0$ pour $i\neq j$ et si elle satisfait l'une des propriétés précédentes. Le polynôme caractéristique de $A$ est défini par
+    \[p_A(x_0, \ldots, x_n) = \det (x_0I_n + \diag(x_1, \ldots, x_n)A).\]
+\end{definition}
+
+Si $A$ est une M-matrice, il existe $D,D^{\prime}$ des matrices diagonales à coefficients positifs telles que les éléments diagonaux de $DAD^{\prime}$ sont tous égaux à 1, et la somme de chacune de ses lignes est positive.
+
+\begin{theorem}[Holtz]\label{holtz}
+    Les coefficients du polynôme caractéristique (à une variable) d'une M-matrice forment une suite ultra log-concave.
+\end{theorem}
+
+\begin{theorem}\label{mmatrice lorentzien}
+    Si $A$ est une M-matrice, alors $p_A$ est lorentzien.
+\end{theorem}
+
+On retrouve alors le théorème de Holtz. En effet, on regarde 
+\[
+    p_A(w_0,w, \ldots, w) = \det(w_0I_n + w A) = w^{n}\det\left( \frac{w_0}{w}I_n + A \right) = \sum_{k = 0}^{n} a_k w_0^{k}w^{n-k}
+\]
+où $(a_k)$ est la suite étudiée. On sait que la suite $(a_k)$ est ultra log-concave si et seulement si $p_A(w_0,w, \ldots, w)$ est strictement lorentzien.
+
+Toute M-matrice est limite de M-matrices inversibles d'après la caractérisation 3. On se ramène donc à prouver le \thref{mmatrice lorentzien} pour des M-matrices inversibles.
+
+\begin{lemma}[\cite{brändén2021lorentzian}]\label{support mconvexe}
+    Le support d'une M-matrice inversible est M-convexe.
+\end{lemma}
+
+\begin{definition}
+    Une matrice à coefficients positifs est dite bi-sous-stochastique si la somme de chacune de ses lignes et de ses colonnes est $\leq 1$. Ces matrices sont les combinaisons convexes des matrices de permutations partielles, qui sont les matrices bi-sous-stochastiques à coefficients dans $\left\{ 0,1 \right\}$.
+\end{definition}
+
+\begin{lemma}
+    Pour $n \geq 2$, définit deux matrices carrées de taille $n$ :
+    \[
+        M_n = \begin{pmatrix}
+            2 & 1 & 0 & \cdots & 0 & 1\\
+            1 & 2 & 1 & \cdots & 0 & 0\\
+            0 & 1 & 2 & \cdots & 0 & 0\\
+            \vdots & \vdots & \vdots & \ddots & \vdots & \vdots\\
+            0 & 0 & 0 & \cdots & 2 & 1\\
+            1 & 0 & 0 & \cdots & 1 & 2
+        \end{pmatrix}
+        \qquad \text{et} \qquad
+        N_n = \begin{pmatrix}
+            2 & 1 & 0 & \cdots & 0 & 0\\
+            1 & 2 & 1 & \cdots & 0 & 0\\
+            0 & 1 & 2 & \cdots & 0 & 0\\
+            \vdots & \vdots & \vdots & \ddots & \vdots & \vdots\\
+            0 & 0 & 0 & \cdots & 2 & 1\\
+            0 & 0 & 0 & \cdots & 1 & 2
+        \end{pmatrix}
+    \]
+    Alors les matrices
+    \[
+        \underline{M}_{n+1} := \begin{pmatrix}
+            M_n & 1_n\\
+            1_n^{T} & \frac{n}{2}
+        \end{pmatrix}
+        \qquad \text{et}\qquad
+        \underline{N}_{n+1} := \begin{pmatrix}
+            N_n & 1_n\\
+            1_n^{T} & \frac{n}{2}
+        \end{pmatrix}
+    \]
+    sont semi-définies positives.
+\end{lemma}
+
+\begin{proposition}\label{conclusion du thm}
+    Soit $B$ une matrice $n \times n$ bi-sous-stochastique. Alors la matrice 
+    \[
+        \underline{C}_{n+1} := \begin{pmatrix}
+        C_n & 1_n\\
+        1_n^{T} & \frac{n}{2}
+        \end{pmatrix}
+        \qquad \text{avec} \qquad C_n = 2I_n + B + B^{T}
+    \]
+    est semi-définie positive.
+\end{proposition}
+
+\begin{proof}[Preuve du \thref{mmatrice lorentzien}]
+    On suppose que $A$ est une M-matrice inversible. Pour $0 \leq k \leq n$, on pose
+    \[
+        p_A^{k}(w_1, \ldots, w_n) = \sum_{\substack{\alpha \subset [n]\\ \module{\alpha} = k}} A_\alpha w^{\alpha}
+    \]
+    avec $A_\alpha$ le mineur principal de $A$ correspondant à $\alpha$. On a donc
+    \[
+        p_A(w) = \sum_{k = 0}^{n} p_A^{k}(w)w_0^{n-k}.
+    \]
+    D'après le \thref{support mconvexe}, il suffit de prover que $\partial_i p_A$ est lorentzien pour tout $i$. On procède par récurrence. Pour $n = 1$, c'est clair. On suppose $n \geq 2$. Pour $i \neq 0$, on a $\partial p_A = p_{A/i}$ où $A/i$ désigne la M-matrice obtenue en supprimant la $i$-ème ligne et la $i$-ème colonne de $A$. On se ramène donc à montrer que
+    \[
+        \frac{n!}{2}w_0^{2} + (n-1)! p_A^1(w)w_0 + (n-2)!p_A^2(w)
+    \]
+    est un polynôme stable. On vérifie pour cela que son discriminant est positif \cite[Theorem 4.10]{brändén2021lorentzian} :
+    \[
+        \forall w \in \R^{n}, \quad p_A^1(w)^2 \geq \frac{2n}{n-1}p_A^2(w)
+    \]
+    Cela revient à montrer que la matrice $\left( a_{ij}a_{ji} - \frac{1}{n}a_{ii}a_{jj} \right)$ est semi-définie positive. Quitte à remplacer $A$ par $DAD^{\prime}$, on suppose que ses coefficients diagonaux valent 1 et que la somme de chacune de ses lignes est positive. On est ramené à la \thref{conclusion du thm} qui permet de conclure.
+\end{proof}

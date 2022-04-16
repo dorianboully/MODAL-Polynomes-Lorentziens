@@ -1,0 +1,133 @@
+% Maths
+\usepackage[thref, hyperref, thmmarks, amsthm]{ntheorem}
+\usepackage{mathpazo} % Math support for Adobe Palatino font
+\usepackage{amsmath, amssymb, IEEEtrantools}
+\numberwithin{equation}{section}
+
+% Marges
+% \usepackage[margin=1in]{geometry}
+
+% Permettre les sauts de ligne dans la biblio
+\usepackage[final]{microtype}
+
+% Langue
+\usepackage{polyglossia}
+\setdefaultlanguage[frenchpart=false, frenchfootnote]{french}
+
+% Font
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\linespread{1.1}
+\addtokomafont{author}{\large}
+\addtokomafont{date}{\large}
+
+% Liens références
+\usepackage[french]{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
+\renewcommand{\sectionautorefname}{\S{}}
+\renewcommand{\subsectionautorefname}{\S{}}
+
+% Polyglossia warning
+\usepackage{csquotes}
+
+% Biblio
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{biblio.bib}
+
+% Paragraphes
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+
+% Listes
+\usepackage{enumitem}
+\usepackage{calc} % Additionner des distances
+\setlist{nosep, leftmargin=*}
+\setlist[enumerate]{font=\normalshape}
+\setlist[enumerate, 2]{label=(\alph*), ref=\theenumi.\alph*}
+
+% Maths macros
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\gl}{GL}
+\DeclareMathOperator{\M}{\mathcal{M}}
+\DeclareMathOperator{\Mcv}{M}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\CC}{\mathbb{C}}
+\DeclareMathOperator{\R}{\mathbb{R}}
+\DeclareMathOperator{\N}{\mathbb{N}}
+\DeclareMathOperator{\I}{\mathcal{I}}
+\DeclareMathOperator{\B}{\mathcal{B}}
+\DeclareMathOperator{\Hess}{\mathcal{H}}
+\DeclareMathOperator{\V}{\mathcal{V}}
+\DeclareMathOperator{\Pa}{\mathcal{P}}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Hom}{H}
+\newcommand{\Lor}{\mathrm{L}}
+\DeclareMathOperator{\St}{S}
+\DeclareMathOperator{\Pos}{P}
+\newcommand{\slnd}[1]{{ \mathring{\Lor}}^{#1}_{n}}
+\newcommand{\lnd}[1]{\Lor_{n}^{#1}}
+\newcommand{\slor}[2]{{ \mathring{\Lor}}^{#2}_{#1}}
+\newcommand{\loren}[2]{\Lor_{#1}^{#2}}
+\newcommand{\mnd}[1]{\M_n^{#1}}
+\newcommand{\hnd}{\Hom_n^d}
+\newcommand{\fun}[5]{
+  \begin{IEEEeqnarray*}{rCCL}
+    #1 \colon & #2 & \longrightarrow & #3\\
+              & #4 & \longmapsto & #5
+  \end{IEEEeqnarray*}
+}
+\newcommand{\ens}[3]{\left\{#1 ~#2~ #3\right\}}
+\newcommand{\scprod}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\ind}{\mathds{1}}
+\newcommand{\module}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\equi}[1]{\underset{#1}{\sim}}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\newcommand{\matr}{matroïde}
+\newcommand{\Matr}{Matroïde}
+\newcommand{\kn}{\genfrac{[}{]}{0pt}{}}
+
+% Environnements théorèmes
+\theoremstyle{break}
+\theoremheaderfont{\normalfont\bfseries}\theorembodyfont{\itshape}
+\theoremsymbol{}
+\theoremseparator{.}
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollaire}
+
+\theoremstyle{break}
+\theoremheaderfont{\normalfont\bfseries}\theorembodyfont{\normalfont}
+\theoremsymbol{}
+\theoremseparator{.}
+\newtheorem{definition}[theorem]{Définition}
+
+\theoremstyle{break}
+\theoremheaderfont{\normalfont\bfseries}\theorembodyfont{\normalfont}
+\theoremseparator{.}
+\theoremsymbol{}
+\newtheorem{example}[theorem]{Exemple}
+\newtheorem{xca}[theorem]{Exercice}
+
+\theoremstyle{plain}
+\theoremheaderfont{\itshape}\theorembodyfont{\normalfont}
+\theoremseparator{ \normalfont{:}}
+\theoremsymbol{}
+\newtheorem*{remark}{Remarque}
+\newtheorem*{note}{Note}
+
+\newenvironment{preuve}{\begin{proof}[Preuve]}{\end{proof}}
+
+% Title
+\title{\MakeUppercase{Polynômes lorentziens}}
+\author{Sacha Cerf, Sami Elbouchikhi, Mohammed Jamal, Dorian Boully}
+\date{3 Décembre 2021}

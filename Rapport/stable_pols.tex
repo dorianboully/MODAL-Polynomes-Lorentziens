@@ -1,0 +1,176 @@
+\section{Polynômes hyperboliques et polynômes stables}\label{sec:stable}
+
+\subsection{Premiers résultats sur les polynômes hyperboliques}
+
+\begin{definition}[Polynôme hyperbolique]
+    Soient $p \in \Hom{n}^{d}$ et $e \in \R^{n}$. On dit que $p$ est \emph{hyperbolique} dans la direction de $e$ lorsque $p(e) \neq 0$ et pour tout $x \in \R^{n}$, le polynôme à une variable $p(te - x)$ est à racines réelles. On dit de plus que $p$ est \emph{strictement hyperbolique} dans la direction de $e$ lorsque les racines en question sont simples. On définit également le cône d'hyperbolicité de $p$ dans la direction de $e$, noté $C(p,e)$ par 
+    \[
+        C(p,e) := \ens{x \in \R^{n}}{\middle|}{Z(p(te - x)) \subset \R_{>0}}.
+    \]
+\end{definition}
+Soit $p \in \hnd$ un polynôme hyperbolique dans la direction de $e$. Pour $x \in \R^{n}$, on peut écrire
+$$p(te - x) = \sum_{\module{\alpha} = d} a_\alpha (te - x)^{\alpha} = p(e)t^d + Q(t), \quad \deg{Q} < d.$$
+Le polynôme $p(te - x)$ possède donc $d$ racines comptées avec multiplicité, notées dans l'ordre croissant : $\lambda_1(x,e) \leq \ldots \leq \lambda_d(x,e)$. Si $r > 0$ et $s \in \R$, 
+\begin{IEEEeqnarray*}{rCl}
+    p(e)\prod_k (t - \lambda_k(rx + se, e)) = p(te - (rx + se)) & = & r^{d}p \left[ \left( \frac{t-s}{r} \right)e - x \right]\\
+    & = & p(e)\prod_k (t - (r\lambda_k(x, e) + s)),
+\end{IEEEeqnarray*}
+de sorte que 
+\begin{equation}
+    \label{eq:homogeneite}
+    \lambda_k(rx + se, e) = r\lambda_k(x, e) + s.
+\end{equation}
+En particulier, les $\lambda$ sont homogènes en $x$, ce qui assure que $C(p,e)$ est un cône (stable par homotétie de rapport positif). On voit également que $p$ est hyperbolique par rapport à tout vecteur non nul colinéaire à $e$. Cela justifie d'employer l'expression <<\emph{hyperbolique dans la direction de}>>.Multiplier $e$ par $s \neq 0$ revient à multiplier les $\lambda_k$ par $s^{-1}$ (l'ordre s'inverse si $s<0$).
+
+\begin{lemma}
+    \label{lem-stabilite par derivation}
+    Si $p \in \hnd$ est hyperbolique dans la direction de $e \in \R^{n}$, alors $e\cdot \nabla p$ aussi. De plus, $C(p,e) \subset C(e\cdot \nabla p, e)$.
+\end{lemma}
+
+\begin{preuve}
+    Soit $x \in \R^{n}$. On a $\partial_t p(te - x) = e\cdot \nabla p(te - x)$, donc les racines du membre de droite sont réelles et dans l'enveloppe convexe de celles de $p(te - x)$ d'après le théorème de Rolle.
+\end{preuve}
+
+\begin{lemma}[Continuité des racines]\label{lem-continuite_racines}
+    Soit $p \in \hnd$ un polynôme hyperbolique dans la direction de $e$. L'application \fun{\Lambda}{\R^{n}}{\R^{d}}{x}{(\lambda_1(x,e), \dots, \lambda_d(x,e))} est continue.
+\end{lemma}
+
+\begin{preuve}
+    On utilise un développement en série de Taylor. Pour $x \in \R^{n}$, notons $p_x : t \mapsto p(te -x)$. On a : $$\forall x \in \R^{n}, \quad p(te - x) = p_x(t) = \sum_{k = 0}^{d} t^{k}\frac{p_x^{(k)}(0)}{k!}.$$
+    Maintenant, pour $1 \leq k \leq d$,
+    $$p_x^{(k)}(t) = \partial_t^{k} p(te - x) = \sum_{\alpha \in \Delta_{n}^{k}} \frac{k!}{\alpha!}e^{\alpha}\partial^{\alpha} p (te - x).$$
+    Ainsi,
+    $$p_x^{(k)}(0) = (-1)^{d}\sum_{\alpha \in \Delta_{n}^{k}} \frac{k!}{\alpha!}e^{\alpha}\partial^{\alpha} p(x) \in \Hom_{n}^{d-k},$$
+    ce qui permet d'écrire
+    $$\forall x \in \R^{n}, \quad \frac{p(te - x)}{p(e)} = \sum_{k=0}^{d} t^{k}q_{k}(x), \quad q_k := \frac{1}{k!p(e)} p_x^{(k)}(0).$$ 
+    En particulier, ce polynôme est unitaire donc $q_d = p(e)$. Soit $X \subset \R^{n}$ un domaine compact. Posons 
+    $$M_X := \max_{0\leq k \leq d}\max_{x \in X}\module{q_k(x)} \geq 1$$
+    et pour tout  $x \in X$, notons $\lambda_x$ la racine de $p(te -x)$ de module maximal. On suppose que $\module{\lambda_x} > 1$. Il vient
+    \begin{IEEEeqnarray*}{rCl}
+        (\module{\lambda_x} - 1)\module{\lambda_x}^{d} & = & (\module{\lambda_x} - 1)\module{\sum_{k=0}^{d-1} \lambda_x^{k}q_{k}(x)}\\
+        & \leq & (\module{\lambda_x} - 1)\sum_{k=0}^{d-1} \module{\lambda_x}^{k}\module{q_{k}(x)}\\
+        & \leq & M_X (\module{\lambda_x} - 1)\sum_{k=0}^{d-1} \module{\lambda_x}^{k}\\
+        & = & M_X (\module{\lambda_x}^{d} - 1)\\
+        & \leq & M_X \module{\lambda_x}^{d}.
+    \end{IEEEeqnarray*}
+    On en déduit que pour tout $x \in X$, $\module{\lambda_x} \leq 1 + M_X$. Supposons que $\Lambda$ soit discontinue en $\bar{x} \in \R^{n}$. Il existe $\varepsilon > 0$ une suite $(x(m))_{m \in \N}$ qui tend vers $\bar{x}$, et $j \in [d]$ tels que 
+    \begin{equation}
+        \label{eq-neg continuite}
+        \forall m\in \N, \quad \module{\lambda_j(x(m),e) - \lambda_j(\bar{x}, e)} > \varepsilon
+    \end{equation}
+    (l'existence de $j$ vient du principe des tiroirs). Or la suite $(x(m))_{m \in\N}$ est par hypothèse incluse dans un compact, donc $(\lambda_1(x(m), e), \dots, \lambda_d(x(m), e))$ est bornée dans $\R^{d}$ par ce qui précède, donc possède une valeur d'adhérence 
+    $$(\bar{\lambda}_1, \dots, \bar{\lambda}_d) := \lim_{m \to \infty} (\lambda_1(x(\varphi(m)), e), \dots, \lambda_d(x(\varphi(m)), e))$$
+    avec $\varphi : \N \to \N$ strictement croissante. On en déduit que pour tout $j \in [d]$, par continuité de $p$,
+    $$0 = p(\lambda_j(x(\varphi(m)), e)e - x(\varphi(m))) \xrightarrow[m \to \infty]{} p(\bar{\lambda}_j e - \bar{x}).$$
+    Comme de plus $\bar{\lambda}_1 \leq \cdots \leq \bar{\lambda}_d$, on trouve $\bar{\lambda}_j = \lambda_j(\bar{x},e)$ pour tout $j \in [d]$, ce qui contredit \eqref{eq-neg continuite} et termine la preuve.
+\end{preuve}
+
+\begin{remark}
+    Les polynômes $q_k$ de la preuve du \thref{lem-continuite_racines} sont même hyperboliques dans la direction de $e$ d'après le \thref{lem-stabilite par derivation} appliqué $k$ fois.
+\end{remark}
+
+\subsection{Polynômes stables}
+
+\begin{definition}
+    Soit $\Omega \subset \CC$. On dit qu'un polynôme $p \in \CC[x_1,\ldots, x_n]$ est $\Omega$-stable s'il est nul ou ne s'annule pas sur $\Omega$. Dans le cas où $\Omega = \Hess^{n}$ avec $\Hess$ le demi plan des complexes de partie imaginaire strictement positive, on dit simplement que $p$ est stable.
+\end{definition}
+
+\begin{lemma}[Opérations préservant la stabilité]
+    Soit $p$ un polynôme stable. Alors les polynômes suivants sont encore stables :%
+    \begin{enumerate}
+        \item $p(x_{\sigma(1)}, \ldots, p(x_{\sigma_n}))$ avec $\sigma$ une permutation de $[n]$ ;
+        \item $p(a \cdot x)$ pour $a \in \R_{>0}^{n}$ ;
+        \item $p(x_1, x_1, x_3, \ldots, x_n)$ ;
+        \item \label{specialisation} $p(a, x_2, \ldots, x_n)$ pour $a$ tel que $\Im (a) \geq 0$ ;
+        \item \label{inverse} $x_1^{m}p(-x_1^{-1}, \ldots, x_n)$ si le degré de $p$ en $x_1$ est $m$ ; 
+        \item \label{derivation} $\partial_1 p$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{preuve}
+    Les trois premiers points sont évidents. Pour le point \ref{specialisation}, on se ramène à $\Im a > 0$ grace au théorème de Hurwitz (\thref{hurwitz multivar}). Pour le point \ref{inverse}, il suffit de voir que si $x \in \Hess^{n}$, alors $(-x_1^{-1}, x_2, \ldots, x_n)$ aussi. Montrons le point \ref{derivation}. Ecrivons
+    \[
+        p(x) = \sum_{k = 1}^{m} q_k(x_2, \ldots, x_n)x_1^{k}, \qquad \text{avec} \quad \forall k, \quad q_k \in \CC[x_2, \ldots, x_n] \text{ et } q_m \neq 0.
+    \]
+    On considère la suite 
+    \[
+        p_j(x) = j^{m}p(j^{-1}x_1,x_2, \ldots, x_n) = q_m(x_2, \ldots, x_n)x_1^{m} + o(1).
+    \]
+    D'après le deuxième point, $p_j$ est stable pour tout $j$ et $q_m \neq 0$, donc le \thref{hurwitz multivar} assure que $q_m$ est stable. On en déduit que le polynôme à une variable $r(t) = p(t, x_2, \ldots, x_n)$ est de degré $m$ dès que $x_2, \ldots, x_n \in \Hess$, ce que l'on suppose. On écrit 
+    \[
+        r(t) = a \prod_{k=1}^{m}(t - \zeta_k), \qquad \text{avec} \quad \forall k, \quad \Im (\zeta_k) \leq 0.
+    \]
+    On a pour $t$ de partie imaginaire $> 0$ :
+    \[
+        \frac{r^{\prime}(t)}{r(t)} = \frac{\partial_1 f (t, x_2, \ldots, x_n)}{r(t)} = \sum_{k = 1}^{m} \frac{1}{t - \zeta_k} \neq 0 \qquad \text{car} \quad \forall k, \quad \Im \left( \frac{1}{t - \zeta_k} \right) > 0
+    \]
+    On en déduit que si $x \in \Hess^{n}$, $\partial_1 p (x) \neq 0$, ce qui signifie que $\partial_1 p (x) \neq 0$ est stable.
+\end{preuve}
+
+\begin{lemma}\label{lemmme stable hyperbolique}
+    Un polynôme $p \in \hnd$ est stable si et seulement si 
+    \[
+        \forall e \in \R_{>0}^{n}, \forall x \in \R^{n}, \quad p(te -x) \text{ est scindé sur } \R
+    \]
+\end{lemma}
+
+\begin{preuve}
+    Par double contraposée. Si $p(te - x) = 0$ n'est pas scindé sur $\R$, il possède une racine avec partie imaginaire positive (l'ensemble des racines d'un polynôme réel est stable par conjugaison), et dont $p$ n'est pas stable. Si $p$ possède une racine $z \in \Hess^{n}$, alors $p(\Re(z) + i \Im(z)) = 0$. 
+\end{preuve}
+
+On note $\St_{n}^{d}$ l'ensemble des polynômes $p \in \hnd$ stables à coefficients positifs. On a le théorème suivant qui renforce le \thref{lemmme stable hyperbolique}.
+\begin{theorem}[\cite{borcea2008negative}]
+    \label{thm hyper stable}
+    Soit $p \in \Hom_{n}^{d}$ à coefficients positifs. Les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $p$ est stable.
+        \item $\forall e \in \R_{>0}^{n}, \forall x \in \R^{n}, \quad p(te -x)$ est scindé sur $\R$.
+        \item $p$ est hyperbolique dans la direction d'au moins un vecteur $e \in \R_{\geq 0}^{n}$.
+        \item \label{condition forte stable hyperbolique} $p$ est hyperbolique dans la direction de tout vecteur $e \in \R_{\geq 0}^{n}$ tel que $p(e) \neq 0$.
+    \end{enumerate} 
+    On définit alors les polynômes strictement stables comme ceux dont les racines sont simples dans le point \ref{condition forte stable hyperbolique} tant que $x$ n'est pas colinéaire à $e$.
+\end{theorem}
+
+\begin{theorem}[\cite{Nuij_1968}]
+    \label{thm de nuij}
+    L'intérieur de $\St_{n}^{d}$ est l'ensemble des polynômes strictement stables. Tout polynôme de $\St_{n}^{d}$ est limite de polynômes de son intérieur.
+\end{theorem}
+
+Comme conséquence du \thref{lem-stabilite par derivation}, on a le résultat suivant
+\begin{lemma}\label{derivation open map strictement stable}
+    Si $p$ est intérieur à $\St_{n}^{d}$, alors $\partial_i p$ aussi pour tout $i$.
+\end{lemma}
+
+\begin{theorem}[Hurwitz]
+    \label{thm:hurwitz}
+    Soient $\Omega$ un ouvert de $\CC$, et $(f_k : \Omega \to \CC)_{k \in \N}$ une suite de fonctions analytiques sur $\Omega$. On suppose que $f_n$ converge vers $f \not\equiv 0$, uniformément sur les compacts de $\Omega$. Alors 
+    \begin{enumerate}
+        \item $f$ est analytique sur $\Omega$;
+        \item Si $\zeta$ est un zéro de $f$ de multiplicité $m$, il existe un voisinage $\V \subset \Omega$ de $\zeta$ tel que pour toute boule fermée $B \subset \V$ contenant $\zeta$, à partir d'un certain rang, tous les termes de la suite $(f_k)$ possèdent exactement $m$ zéros comptés avec multiplicité dans l'intérieur de $B$.
+    \end{enumerate}
+\end{theorem}  
+
+\begin{preuve}
+    Le premier point vient du théorème de Weierstrass \cite[Théorème~IV.1.2 p.~54]{MAT431}. Prouvons le deuxième. Par le principe des zéros isolés, il existe un voisinage $\V \subset \Omega$ de $\zeta$ tel que $f(z) \neq 0$ si $z \in \V \setminus \left\{ \zeta \right\}$. Prenons $B$ commme dans l'énoncé. Sur le cercle (compact) $\partial B$, on a $\module{f} \geq \mu > 0$. De plus, pour $k$ assez grand, $$\forall z \in \partial B, \quad \module{f_k(z) - f(z)} < \mu \leqslant \module{f(z)}.$$ Le théorème de Rouché \Cite[Théorème~III.6.2 p.~48]{MAT431} permet de conclure.
+\end{preuve}
+
+\begin{corollary}\label{hurwitz multivar}
+    Soient $\Omega$ un ouvert de $\CC^{n}$, et $(p_k)_{k \in \N}$ une suite de polynômes $\Omega$-stables qui converge uniformément sur les compacts de $\Omega$ vers un polynôme $p$. Alors $p$ est $\Omega$-stable.
+\end{corollary}
+
+\begin{preuve}
+    Supposons qu'il existe $\zeta = (\zeta_1, \dots, \zeta_n) \in \Omega$ tel que $p(\zeta) = 0$. \`A $p$, on associe le polynôme à une variable $\widetilde{p}(z) = p(z, \zeta_2, \dots, \zeta_n)$. Soit $I$ un intervalle ouvert borné tel que $$\bar{I} \times \left\{ \zeta_2 \right\} \times \cdots \times \left\{ \zeta_n \right\} \subset \Omega.$$ Comme $\widetilde{p_k}$ converge uniformément vers $\widetilde{p}$ sur $I$, le \thref{thm:hurwitz} entraine qu'au moins un des $\widetilde{p_k}$ s'annule sur $I$ ce qui condredit le caractère $\Omega$-stable.
+\end{preuve}
+
+\subsubsection{Exemples}
+Il est immédiat de voir qu'un produit de polynômes stables l'est encore, et qu'une forme linéaire sur $\R^{n}$ est stable.
+
+\begin{example}
+    Soient $A_1, \dots, A_n \in \M_d(\R)$ des matrices symétriques définies positives. Alors le polynôme
+    $$p(z) := \det \left( \sum_{i = 1}^{n} z_i A_i \right)$$
+    est stable. Appliquons le \thref{lemmme stable hyperbolique}. Soient $e \in \R_{>0}^{n}$ et $x \in \R^{n}$. On a, pour $t \in \R$
+    $$p(te - x) = \det\left( t \sum_{i = 1}^{n}e_i A_i  \sum_{i = 1}^{n}x_i A_i \right) = \det M \det\left( t I_n - M^{-1/2}\left( \sum_{i = 1}^{n}x_i A_i \right)M^{-1/2} \right),$$
+    avec 
+    $$M = \sum_{i = 1}^{n}e_i A_i.$$
+    $M$ est symétrique définie positive car $e > 0$, donc elle admet une (unique) racine, ce qui justifie le calcul précédent. Le polynôme $p(te - x)$ est donc sur $\R$ comme polynôme caractéristique d'une matrice symétrique.
+\end{example}

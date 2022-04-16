@@ -1,0 +1,140 @@
+\subsubsection{Conjecture de Mason}
+ 
+\begin{definition}[Polynôme homogène multivarié de Tutte]
+ 
+Soit $M$ un matroïde sur $[n]$, de fonction de rang $r_M$. Pour $k \geq 0$ et $q > 0$, on pose $$ Z^k_{q,M}(x) = \sum_{A \in \kn{n}{k}} q^{-r_M(A)}x^A.$$
+On appelle polynôme homogène multivarié de Tutte sur $M$ le polynôme $$Z_{q,M} = \sum_{k = 0}^n  Z^k_{q,M}(x)x_0^{n-k} \in \R[x_0, \dots, x_n]$$
+\end{definition}
+ 
+\begin{theorem}\label{thm:tutte lorentzien}
+Pour tout matroïde $M$ et pour tout $q \in \left]0, 1\right]$, $Z_{q,M}$ est Lorentzien.
+\end{theorem}
+ 
+Ce résultat nécessite un lemme faisant intervenir les polynomes symétriques élémentaires sur des sous parties de $[n]$. \\
+Pour $S \subseteq [ n ]$, on notera $$\sigma^k_S := \sum_{\substack{A \subseteq S\\|A|= k}} x^A$$ le $k$-ième polynôme symétrique élémentaire sur $(x_i)_{i\in S}$.
+On a alors le résultat suivant : 
+ 
+\begin{lemma}\label{inegalite pol symetriques}
+Soit $S_1 \sqcup \cdots \sqcup S_m$ une partition de $[n]$ en $m > 0$ parties non vides. Alors $$\forall x \in \R^n, \quad \frac{1}{n}{\sigma^1_{[n]}}(x)^{2} \leq \sigma^1_{S_1}(x)^{2} + \cdots + \sigma^1_{S_m}(x)^{2}$$
+\end{lemma}
+ 
+\begin{preuve}
+On a
+\begin{align}
+    \sigma^1_{[n]}(x)^{2} & = \sum_{k = 1}^m \sum_{j \in S_k} x_j \notag\\
+    & \leq \left( \sum_{k = 1}^{m} 1^2 \right)\left( \sum_{k=1}^m\left(\sum_{j \in S_k}x_j\right)^2 \right) \tag{\text{Cauchy-Schwarz}}\\
+    & \leq n\left( \sum_{k=1}^m\left(\sum_{j \in S_k}x_j\right)^2 \right) \tag{m \leq n}\\
+    & = n (\sigma^1_{S_1}(x)^{2} + \cdots +\sigma^1_{S_m}(x)^{2}).\notag
+\end{align}
+D'où le résultat.
+\end{preuve}
+ 
+Nous pouvons maintenant montrer le théorème \thref{thm:tutte lorentzien}.
+\begin{preuve}
+Le polynôme $Z_{q,M}$ est homogène de degré $n$, à coefficients positifs. Le cas $n=1$ est donc immédiat, et on suppose désormais $n \geq 2$. Commençons par vérifier que le support de $Z_{q,M}$ est M-convexe. On a 
+$$ \Supp(Z_{q,M}) = \bigsqcup_{k \geq 0}\ens{(A_1,\ldots, A_n, n-k)}{:}{A \in \kn{n}{k}}.$$
+Soient $a = (A_1,\ldots,A_n, n-k), b = (B_1,\ldots,B_n, n-k') \in \Supp(Z_{q,M}), A \in \kn{n}{k}$ et $B \in \kn{n}{k^{\prime}}$, avec $A \neq B$. Supposons $a_i > b_i$. 
+\begin{itemize}
+    \item Si $i = n+1$, alors on a $k = |A| < |B| = k'$, et donc on peut prendre $j \in B\setminus A \neq \varnothing$. On a alors $1 = b_j > a_j = 0$ et $a - e_i + e_j \in \Supp(Z_{q,M})$, car ce vecteur est bien associé à une partie de $[n]$ de cardinal $k+1$ ($A \cup \{j\}$).
+    \item Si $i \leq n$, on distingue encore deux cas : 
+    \begin{itemize}
+        \item Si $|A| > |B|$, alors $a_{n+1} < b_{n+1}$, et on peut prendre $j = n+1$.
+        \item Si $|A| \leq |B|$, comme $A\neq B$, il existe $j \in B \setminus A \neq \varnothing$. Il vient $a - e_i + e_j \in \Supp(Z_{q,M})$ car ce vecteur est bien associé à une partie de $[n]$ de cardinal $k$ ($A\setminus\{i\} \cup \{j\} $).
+    \end{itemize}
+\end{itemize}
+Il reste maintenant à montrer que pour tout $\alpha \in \Delta^{n-2}_{n+1},\; \partial^{\alpha}Z_{q,M}$ est stable.   
+\begin{enumerate}
+    \item Supposons que $\alpha = (n-2,0,\ldots,0)$. Posons $$f := \partial_0^{n-2}Z_{q,M} = \frac{n!}{2}x_0^2 + (n-1)!Z^1_{q,M}(x)x_0 + (n-2)!Z^2_{q,M}(x)$$ et montrons que cette forme quadratique est stable.
+    $f$ étant homogène, il suffit, d'après le \thref{thm hyper stable}, de montrer qu'il existe $u\in \R^{n+1}_{\geq 0}$ tel que $f$ soit hyperbolique dans la direction de $u$. Prenons $u = (1, 0,\ldots, 0)$. Premièrement $$f(u) = \frac{n!}{2} \neq 0.$$ Vérifions maintenant que pour $v \in \R^{n+1}$ fixé, $f(tu + v)$ est scindé. On peut supposer $v_0 = 0$ sans nuire à la généralité. On cherche à montrer la positivité du discriminant de $f(tu+v)$, c'est à dire l'inégalité 
+    $$\forall x \in \R^{n}, \quad Z_{q,M}^{1}(x)^{2} \geq 2 \frac{n}{n-1}Z_{q,M}^{2}(x),$$
+    Considérons la partition de $[n]$ selon les classes de parallélisme $P_1, \ldots, P_\ell$ et la classe des boucles $L$ de $M$. On pose 
+    $$\forall i \in [n], \quad a_i = \begin{cases}
+        1 & \text{si } i \in L\\
+        q & \text{si } i \notin L
+    \end{cases}, \quad \text{et} \quad D = \begin{pmatrix}
+        a_1    & 0      & \cdots & 0\\
+        0      & a_2    & \ddots & \vdots\\
+        \vdots & \ddots & \ddots & 0\\
+        0      & \cdots & 0      & a_n
+    \end{pmatrix} \in \gl_n(\R).$$
+    Comme $D$ est inversible, on se ramène à montrer la même inégalité sur $Z_{w,M}^{1}(Dx)$ et $Z_{q,M}^{2}(Dx)$. Pour $i, j \in [n]$,
+    $$r(i) = \begin{cases}
+        0 & \text{si } i \in L\\
+        1 & \text{si } i \notin L
+    \end{cases} \quad \text{et} \quad r(\{i, j\}) = \begin{cases}
+        0 & \text{si } i,j \in L\\
+        2 & \text{si } \exists r \neq r' \in [\ell], \; i \in P_r \text{ et } j \in P_{r'}\\
+        1 & \text{sinon}
+    \end{cases}.$$
+    On a donc  
+    $$Z^1_{q,M}(Dx) = \sum_{i \in L} q^{0}x_i + \sum_{i \in [n]\setminus L} q^{-1} qx_i = \sigma_{[n]}^{1}(x)$$ et 
+    \begin{IEEEeqnarray*}{rCl}
+        Z_{q,M}^{2}(Dx) & = & \sum_{\substack{\{i,j\} \subset L\\ i \neq j}} x_i x_j + \sum_{1 \leq r < r' \leq \ell} \sum_{(i,j) \in P_r \times P_{r'}} q^{-2} qx_i qx_j\\
+        & & + \sum_{r = 1}^{\ell}\left[ \sum_{(i,j) \in L \times P_r} q^{-1} x_i qx_j + \sum_{\substack{\{i,j\} \subset P_r\\i \neq j}} q^{-1} qx_i qx_j \right]\\
+        & = & \sum_{A \in \kn{n}{2}} x^{A} - \sum_{r = 1}^{\ell}\sum_{\substack{A \subset P_r\\ \module{A} = 2}} x^{A} + q \sum_{r = 1}^{\ell} \sum_{\substack{A \subset P_r\\\module{A} = 2}} x^{A}\\
+        & = & \sigma_{[n]}^{2}(x) - (1-q)\sum_{r = 1}^{\ell} \sigma_{P_r}^{2}(x).
+    \end{IEEEeqnarray*}
+    \begin{itemize}
+        \item Si $\sigma_{P_1}^{2}(x) + \cdots + \sigma_{P_\ell}^{2}(x) \geq 0$, on a
+        \begin{align}
+            (n-1)Z_{q,M}^{1}(Dx)^{2} - 2n Z_{q,M}^{2}(Dx) & \geq (n-1)\sigma_{[n]}^{1}(x)^{2} - 2n\sigma_{[n]}^{2}(x)\notag\\
+            & = (n-1) \sigma_{[n]}^{1}(x)^{2} - n\left( \sigma_{[n]}^{1}(x)^{2} - \sum_{i = 1}^{n}x_i^{2}\right)\notag\\
+            & = n\sum_{i = 1}^{n}x_i^{2} - \sigma_{[n]}^{1}(x)^{2}\notag\\
+            & \geq 0. \tag{\thref{inegalite pol symetriques}}
+        \end{align}
+        \item Si $\sigma_{P_1}^{2}(x) + \cdots + \sigma_{P_\ell}^{2}(x) < 0$, on a
+        \begin{IEEEeqnarray*}{rCl+x*}
+            \IEEEeqnarraymulticol{3}{l}{(n-1)Z_{q,M}^{1}(Dx)^{2} - 2n Z_{q,M}^{2}(Dx)} \\
+            \qquad\qquad & \geq & (n-1)\sigma_{[n]}^{1}(x)^{2} - 2n\sigma_{[n]}^{2}(x) + 2n\sum_{r = 1}^{\ell} \sigma_{P_r}^{2}(x)\\
+            & = & (n-1)\sigma_{[n]}^{1}(x)^{2} - n\left( \sigma_{[n]}^{1}(x)^{2} - \sum_{i = 1}^{n}x_i^{2}\right)\\ 
+            &   & + \: n\sum_{r = 1}^{\ell} \left( \sigma_{P_r}^{1}(x)^{2} - \sum_{i \in P_r}x_i^{2}\right)\\
+            & = &  n \left( \sum_{r = 1}^{\ell}\sigma_{P_r}^{1}(x)^{2} + \sum_{i \in L}x_i^{2} \right) - \sigma_{[n]}^{1}(x)^{2}\\
+            & \geq & 0 & (\thref{inegalite pol symetriques})
+        \end{IEEEeqnarray*}
+    \end{itemize}
+    Cela achève le cas $\alpha = (n-2,0,\ldots,0)$.
+    \item Traitons maintenant par récurrence sur $n$ le cas général. Pour $n = 2$, on a $\alpha = 0$, ce qui est inclus dans le cas précédent. Soit $n \geq 3$ et $M$ un matroïde sur $[n]$. Supposons le résultat vrai pour tout matroïde sur $[n-1]$. Soit $\alpha \in \Delta^{n-2}_{n+1}$. On peut supposer qu'il existe $i > 0$ tel que $\alpha_i > 0$. Calculons
+    $$\partial_i Z_{q,M} = \sum_{k = 0}^{n} \partial_i Z_{q,M}^{k}(x)x_0^{n-k}.$$
+    On a
+    \begin{IEEEeqnarray*}{rCl}
+        \partial_i Z_{q,M}^{k}(x) & = & \sum_{A \in \kn{n}{k}}q^{-r_M(A)}\partial_i x^{A} = q^{-r_M(i)}\sum_{\substack{A \in \kn{n}{k}\\ i\in A}}q^{-r_{M/i}(A-e_i)} x^{A - e_i}\\
+        & = &
+        \begin{cases}
+            0 & \text{si } k=0\\
+            q^{-r_M(i)}Z_{q, M/i}^{k-1}(x) & \text{si } k\neq 0
+        \end{cases},
+    \end{IEEEeqnarray*}
+    de sorte que
+    $$\partial_i Z_{q,M} = \sum_{k = 1}^{n} q^{-r_M(i)}Z_{q, M/i}^{k-1}(x)x_0^{n-k} = q^{-r_M(i)}\sum_{k = 0}^{n-1} Z_{q, M/i}^{k}(x)x_0^{n-1-k} = q^{-r_M(i)} Z_{q, M/i}.$$
+    Quitte à renuméroter, on peut voir $M/i$ comme un matroïde sur $[n-1]$, ce qui fait que les calculs ci-dessus ont un sens, et on peut de plus appliquer l'hypothèse de récurrence à $M/i$. Ainsi, en voyant $\alpha - e_i$ comme un élément de $\Delta_{n}^{n-3}$ (en retirant la $i$-ème composante), il vient
+    $$\partial^{\alpha}Z_{q,M} = q^{-r_M(i)}\partial^{\alpha - e_i}Z_{q,M/i} \quad \text{est stable}.$$
+\end{enumerate}
+Cela achève la preuve.
+\end{preuve}
+
+\begin{theorem}[Conjecture de Mason]\label{conj-mason}
+Soit $M$ un matroïde sur $[n]$. On note $I_k(M)$ le nombre d'indépendants de $M$ de cardinal $k$. Alors la suite $(I_k(M))_{0 \leq k \leq n}$ est ultra-log-concave.
+\end{theorem}
+
+\begin{preuve}
+Posons  
+$$f_M = \sum_{A \in \mathcal{I}}x^Ax_0^{x-|A|} \in H^n_{n+1}$$.\\
+On a 
+$$Z_{q,M}(x_0,qx_1,\ldots,qx_n) \xrightarrow[q \to 0]{} f_M(x_0,\ldots,x_n).$$
+En effet, 
+$$Z_{q,M}(x_0, qx_1,\dots,qx_n) = \sum_{k=0}^n\sum_{A \in \kn{n}{k}}q^{-r_M(A)}(qx)^Ax_0^{n-k} = \sum_{k=0}^n\sum_{A \in \kn{n}{k}}q^{k-r_M(A)}x^Ax_0^{n-k}$$
+Or, si $A \subset [n]$ est de cardinal $k \in \{0,\dots,n\}$, on a $r_M(A) \leq k$, avec égalité si et seulement si $A \in \I$, de sorte que
+$$\forall 0 \leq k \leq n, \quad q^{k-r_M(A)} \xrightarrow[q \to 0]{} \begin{cases}
+    0 & \text{si } A \notin \I\\
+    1 & \text{si } A \in \I
+\end{cases},$$
+d'où la limite annoncée. Comme $\loren{n+1}{n}$ est fermé dans $\Hom_{n+1}^{n}$, $f_M$ est lorentzien. Le polynôme bivarié $$f_M(x_0, x,\dots, x) = \sum_{k=0}^n I_k(M)x^kx_0^{n-k}$$ est donc lui aussi Lorentzien. Or, on a déjà vu que cela impliquait que la suite des coefficients de ce polynôme est ultra log-concave sans zéros internes.
+\end{preuve}
+
+\begin{corollary}[Application au cas des graphes]
+Soit $G = (V,E)$ un graphe connexe, et $f_k$ le nombre de forêts couvrantes de $G$ à $k$ arêtes. $(f_k)_{k \in [n]}$ est ultra-log-concave.
+\end{corollary}
+
+\begin{preuve}
+    On applique le \thref{conj-mason} à $M_G$, les indépendants de taille $k$ étant les parties de $E$ qui définissent une forêt couvrante.
+\end{preuve}

@@ -1,0 +1,37 @@
+\section{Notations et vocabulaire}\label{section notations}
+\begin{itemize}
+    \item Si $n \in \N$, $[n]$ désigne $\left\{ 1,\ldots,n \right\}$
+    \item $\hnd$ désigne l'ensemble des polynômes homogènes de degré $d$ de $\R[x_1, \ldots, x_n]$
+    \item $\hnd$ étant de dimension finie, on utilisera par défaut la norme euclidienne sur les coefficients, et il sera précisé si une autre norme est utilisée.
+    \item $\Pos_{n}^{d}$ est l'ensemble des $f \in \hnd$ à coefficients strictement positifs.
+    \item $\partial_i$ désigne l'opérateur de dérivée partielle par rapport à la $i$-ème variable. On notera également $\partial_t$ si on souhaite préciser le nom de la variable.
+    \item La hessienne d'un polynôme $f \in \R[x_1, \ldots, x_n]$ est donnée par
+    \[
+        \Hess_f(x) = (\partial_i\partial_j f(x))_{1\leq i, j\leq n}
+    \]
+    \item Pour $\alpha \in \N^{n}$, $z \in \CC^{n}$ on note
+    \[
+        z^{\alpha} = \prod z_i^{\alpha_i}, \quad \partial^{\alpha} = \partial_1^{\alpha_1}\cdots \partial_n^{\alpha_n} \text{ et } \module{\alpha} = \sum \alpha_i.
+    \]
+    \item On note $\Delta_{n}^{d}$ le $d$-ième simplexe discret de $\N^{n}$, défini Par
+    \[
+        \Delta_{n}^{d} = \ens{\alpha \in \N^{n}}{\middle|}{\module{\alpha} = d}
+    \]
+    \item On identifiera souvent un sous ensemble $\alpha$ de $[n]$ avec sa fonction indicatrice, qui est un élément de $\left\{ 0,1 \right\}^{n}$, de sorte à pouvoir écrire $z^{\alpha}$ dans le cadre de la notation précédente. Une partie de $[n]$ à $d$ éléments peut donc être vue comme un élément de $\kn{n}{d} := \Delta_{n}^{d} \cap \left\{ 0,1 \right\}^{n}$.
+    \item $\R^{n}_{\geq 0}$ (resp. $\R^{n}_{> 0}$) désigne l'ensemble des vecteurs de $\R^{n}$ dont toutes les coordonnées sont positives (resp. strictement positives).
+    \item La notation $\partial \mathcal{U}$ désigne la frontière de $\mathcal{U}$.
+\end{itemize}
+\begin{definition}[Log-concavité]
+    \begin{enumerate}
+        \item Un polynôme $f \in \R[x_1, \ldots, x_n]$ à coefficients positifs est
+        \begin{enumerate}
+            \item log-concave si $\log f$ est concave sur $\R_{> 0}^{n}$
+            \item fortement log-concave si pour tout $\alpha \in \N^{n}$, $\partial^{\alpha}f$ est log-concave.
+        \end{enumerate}
+        \item Une suite $(a_k)_{0 \leq k \leq d}$ de termes positifs est
+        \begin{enumerate}
+            \item log-concave si $a_k^{2} \geq a_{k-1}a_{k+1}$ pour $1 \leq k \leq d-1$ pour lequel cette expression a un sens.
+            \item ultra log-concave si la suite $\left( a_k\binom{d}{k}^{-1} \right)_{0 \leq k \leq d}$ est log-concave.
+        \end{enumerate}
+    \end{enumerate}
+\end{definition}

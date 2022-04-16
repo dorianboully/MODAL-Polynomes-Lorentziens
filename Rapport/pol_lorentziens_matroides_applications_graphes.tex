@@ -1,0 +1,139 @@
+\section{Polynômes lorentziens et matroïdes. Applications aux graphes}
+\subsection{Matroïde ; définition et prorpiétés fondamentales}
+
+\begin{definition}[Matroïde]
+    On appelle matroïde toute paire $M = (E, \mathcal{I})$ où $E$ est un ensemble fini non vide et $\I \subset \Pa(E)$ vérifiant les prorpiétés suivantes :
+    \begin{enumerate}
+        \item $\varnothing \in \I$;
+        \item Si $A \in \I$ et $A^{\prime} \subset A$, alors $A^{\prime} \in \I$; \hfill (Hérédité)
+        \item $A, B \in \I$ et $\module{A} > \module{B} \quad\implies\quad \exists x \in  A \setminus B, \quad B \cup \left\{ x \right\} \in \I. \hfill \text{(Augmentation)}$
+    \end{enumerate} 
+    Dans ce cas, $\I$ est appelé enseble des \emph{indépendants} de $M$.
+\end{definition}
+Dans cette section, $M = (E, \I)$ désignera toujours un matroïde.
+\begin{example}
+    \begin{itemize}
+        \item Sur $E = \left\{ (1,0,0), (1,1,0), (1,0,1), (1,1,1), (0,0,1) \right\}$, on forme un matroïde en prenant comme ensemble d'indépendants les parties libres de $E$ au sens de l'algèbre linéaire.
+        \item On peut former des matroïdes sur les graphes comme nous le verrons en \autoref{matroide graphes}.
+    \end{itemize}
+\end{example}
+
+\begin{definition}[Dépendants, circuits, bases]
+    \begin{enumerate}
+        \item Un \emph{dépendant} de $M$ est une partie de $E$ qui n'est pas dans $\I$.
+        \item Un \emph{circuit} $C$ de $M$ est un dépendant minimal au sens de l'inclusion, c'est à dire que $C \notin \I$ et $A \subsetneqq  C \implies A \in \I$.
+        \item Une \emph{base} $B$ de $M$ est un indépendant maximal au sens de l'inclusion. Autrement dit $B$ est une base de $M$ lorsque $B \in \I$ et $e \in E \setminus B \implies B \cup \left\{ e \right\} \notin \I$. 
+    \end{enumerate}
+\end{definition}
+Dans la suite, on notera $\B$ l'ensemble des bases de $M$.
+
+\begin{lemma}[\'Echange]
+    \label{lem echange}
+    $\B$ est non vide, et vérifie l'axiome d'échange :
+    \begin{equation}
+        \label{equation echange}
+        \forall B, B^{\prime} \in \B, \quad e \in B^{\prime}\setminus B \implies \exists f \in B\setminus B^{\prime} : B^{\prime}\setminus \left\{ e \right\} \cup \left\{ f \right\} \in \B
+    \end{equation}
+\end{lemma}
+
+\begin{preuve}
+    Soit $e \in B^{\prime}\setminus B$. On a $B^{\prime}\setminus\left\{ e \right\}\in \I$, et est de cardinal strictement inférieur à celui de $B$. Le résultat vient par l'axiome d'augmentation. 
+\end{preuve}
+
+Notons $d$ le rang de $M$. Si on voit $\B$ comme une partie de $\Delta_{n}^{d} \cap \left\{ 0,1 \right\}^{n}$, le \thref{lem echange} donne exactement la définition de la $M$-convexité. $\B$ est donc une partie $M$-convexe de $\N^{n}$.
+
+\begin{theorem}\label{matroide par les bases}
+    Soit $E$ un ensemble fini non vide, et $\B$ une partie non vide de $\Pa(E)$ qui vérifie la proprété d'échange \eqref{equation echange}. Soit $\I$ l'ensemble des parties de $E$ contenues dans un élément de $\B$. Alors $(E, \I)$ est un matroïde dont l'ensemble des bases est égal à $\B$.
+\end{theorem}
+Le \thref{matroide par les bases} permet de choisir de définir un matroïde par ses bases plutôt que par ses indépendants. On peut également définir un matroïde par ses circuits.
+
+\begin{proposition}
+    Toutes les bases d'un matroïde ont le même cardinal.
+\end{proposition}
+
+\begin{preuve}
+    Soient $B_1, B_2 \in \B$, avec $\module{B_1} > \module{B_2}$. Par la propriété d'augmentation, il existe $x \in B_1 \setminus B_2$ tel que $B_2 \cup \left\{ x \right\} \in \I$. Cela contredit la définition d'une base. 
+\end{preuve}
+Cette proposition justifie la définition suivante.
+\begin{definition}[Rang d'un matroïde]
+    On appelle \emph{rang} de $M$, et on note $r(M)$ le cardinal commun des bases de $M$.
+\end{definition}
+
+\begin{definition}
+    Soient $f, g \in E$. On dit que $f$ et $g$ sont parallèles, lorsque $\left\{ f, g \right\}$ est un circuit. On appelle boucle un singleton qui est un circuit. Une classe de parallélisme est un sous ensemble maximal $X$ de $E$ ne contenant aucune boucle et tel que toute paire d'éléments distincts de $X$ est un circuit. 
+\end{definition}
+
+\begin{lemma}[Matroïde de rang $2$]
+    \label{partition parallele}
+    Si $r(M) = 2$, la relation $f \sim g \iff f = g$ ou $f$ et $g$ sont parallèles est une relation d'équivalence sur $E$. On a donc une partition de $E$ en boucles et en classes de parallélisme.
+\end{lemma}
+
+\begin{preuve}
+    Il n'y a que la transitivité à vérifier. Soient $f, g, h \in E$ distincts deux à deux tels que $f \sim g$ et $g \sim h$. Supposons par l'absurde que $\left\{ f, h \right\} \in \B$. On sait que $\left\{ g \right\} \in \I$ car $f$ et $g$ sont distincts et forment un cycle. On trouve alors $k$ distinct de $f$ et $g$ tel que $\left\{ g, k \right\} \in \B$. En appliquant le lemme d'échange, on trouve que $\left\{ f, g \right\} \in \B$ ou $\left\{ g, h \right\} \in \B$, ce qui est absurde.
+\end{preuve}
+
+\begin{definition}[Restriction et contraction]\label{sous matroide et contraction}
+    \begin{enumerate}
+        \item Soit $A \subset E$. Il est immédiat de vérifier que $M\vert _A := (A, \I \cap \Pa(A))$ est un matroide. On l'appelle sous-matroïde de $M$ sur $A$, ou restriction de $M$ à $A$. Son rang est appelé rang de $A$ et est noté $r(A) := r(M\vert_A)$. Cela définit la fontion de rang $r : \Pa(E) \to \N$ du matroïde $M$.
+        \item \label{contraction} Soit $T \in \I$. On choisit $B \subset T$ une base de $M\vert_T$, et on pose 
+        \[
+            \I_B = \ens{I \subset E\setminus T}{\middle|}{I \cup B \in \I}
+        \]
+        On appelle contraction de $M$ selon $T$ le couple $M/T := (E \setminus T, \I_B)$. Alors $M/T$ ne dépend pas de $B$, et c'est un matroïde de rang $r(M/T) = r(M) - r(T)$. De plus, les bases de $M/T$ sont les bases de $M$ contenant $B$ privées de $B$.
+        \item On appelle mineur de $M$ tout matroïde obtenu en effectuant des une suite finie d'opérations de restriction et de contraction.
+    \end{enumerate}
+\end{definition}
+
+Dans le cas où l'ensemble par rapport auquel on effectue la restriction ou la contraction est un singleton, on se permet d'alléger la notation en écrivant $M\vert _i$ au lieu de $M\vert_{\{i\}}$, $r(i)$ au lieu de $r(\{i\})$ et $M/i$ au lieu de $M/\{i\}$.
+
+\subsection{Matroïde graphiques}\label{matroide graphes}
+
+\begin{definition}[Matroïde graphique]
+    Soit $G = (V,E)$ un graphe connexe. On définit $M_G := (E, \I)$, où
+    \[
+        \I = \ens{I \in \Pa(E)}{\middle|}{(V,I) \text{ est un graphe sans cycle}}.  
+    \]
+    Autrement dit, $\I$ est l'ensemble des parties de $E$ qui définissent une forêt couvrante de $G$. Alors $M_G$ est un matroïde dont les bases sont les sous parties de $E$ qui définissent un arbre couvrant de $G$, et dont les circuits sont les parties de $E$ qui définissent un cycle de $G$. Tout matroïde de la forme $M_G$ pour un certain graphe $G$ est appelé matroïde graphique.
+\end{definition}
+
+\begin{preuve}
+    On note $n = \module{V}$. On voit que $\varnothing \in \I$ car le sous graphe de $G$ ne contenant aucune arête est une forêt couvrante de $G$. L'axiome d'hérédité vient du fait que si $F$ est une forêt couvrante de $G$, et $F^{\prime}$ un sous graphe couvrant de $F$, alors $F^{\prime}$ est une forêt couvrante de $G$. Montrons l'axiome d'augmentation. Soient $F, F^{\prime}$ deux forêts couvrantes de $G$ contenant respectivement $k < k^{\prime}$ arêtes et et dont on note  $C = (V_C, E_C), C^{\prime} = (V_C^{\prime}, E_C^{\prime})$ l'ensemble des composantes connexes. Comme chaque composante connexe est un arbre, on a
+    \[
+        k = \sum_{c \in C} (\module{V_C} - 1) = n - \module{C}.
+    \]
+    Ainsi, $k + \module{C} = k^{\prime} + \module{C^{\prime}} = n$, ce qui entraine $\module{C^{\prime}} < \module{C}$. Dans chaque composante connexe $c$ de $F$, on choisit un représentant $v_c$, et on considère l'application qui à $v_c$ associe sa composante connexe dans $F^{\prime}$. Cette application n'est pas injective, donc on trouve $v_1, v_2$ dans la même composante connexe de $F^{\prime}$ mais dans deux composantes connexes distinctes de $F$. En considérant un chemin de $v_1$ à $v_2$ dans $F^{\prime}$, on trouve une arête $e$ de $F^{\prime}$ dont les deux sommets appartenant à des composantes connexes de $F$ distinctes. Alors $F \cup \left\{ e \right\}$ est sans cycle, donc dans $\I$. Ainsi, $M_G$ est un matroïde.
+
+    Il est facile de voir que les bases sont les arbres couvrants. Si $C$ est un dépendant qui n'est pas un cycle, comme il contient un cycle, il contient aussi une autre arête. En la retirant, la partie obtenue est encore un dépendant. Donc les circuits sont des cycles. Inversement les cycles sont des circuits.
+\end{preuve}
+
+\subsection{Polynômes lorentziens et matroïdes -- conjecture de Mason et application aux graphes}
+Dans toute la suite, on consière un matroïde $M = (E, \I)$ avec $E = [n]$ dont on note $\B$ l'ensemble des bases et $d$ le rang.
+
+\begin{definition}[Polynôme générateur des bases]
+    On appelle polynôme générateur des bases de $M$ le polynôme
+    \[
+        b_{M} := \sum_{\alpha \in \B} x^{\alpha} \in \hnd \qquad \text{où } x^{\alpha} = \prod_{j \in \alpha} x_j \quad \text{(voir \autoref{section notations})}.
+    \]
+\end{definition}
+
+\begin{theorem}\label{base matroide lorentzien}
+    Le polynôme $b_M$ est lorentzien.
+\end{theorem}
+
+\begin{preuve}
+    D'après le \thref{lem echange}, le support de $b_M$ est $M$-convexe. De plus,
+    \begin{IEEEeqnarray*}{rCl}
+        \partial_i b_M & = & \sum_{\substack{B \in \B\\i \in B}} \prod_{j \neq i} x_j\\
+        & = & \sum_{B \in \widetilde{B}} \prod_{j \in B} x_j \qquad (\widetilde{B} = \ens{B\setminus\left\{ i \right\}}{:}{B \in \B, i \in B})\\
+        & = & b_{M/i}
+    \end{IEEEeqnarray*}
+    où $M/i$ est la contraction de $M$ par rapport à $i$, qui est un matroïde de rang $d-1$ d'après la \thref{sous matroide et contraction}\eqref{contraction}. On se ramène donc à prouver le résultat pour $d = 2$. Pour cela, on utilise le \thref{partition parallele} pour partitionner $E$ en classes de parallélisme $S_1, \ldots, S_k$ et en boucles. Les bases sont l'ensemble des formées par des éléments pris dans deux classes de parallélisme distinctes. On a donc :
+    \begin{IEEEeqnarray*}{rCl}
+        b_M & = & \sum_{1 \leq q < r \leq k} \sum_{(i,j) \in S_q \times S_r} x_i x_j\\ 
+        & = & \sum_{1 \leq q < r \leq k} \left( \sum_{i\in S_q} x_i \right) \left( \sum_{j\in S_r} x_j\right)\\
+        & = & \sum_{1 \leq q < r \leq k} \sigma_q \sigma_r\\
+        & = & \frac{1}{2} \left( \left( \sum_{q = 1}^{k} \sigma_q \right)^{2} - \sum_{q = 1}^{k} \sigma_q^{2} \right)
+    \end{IEEEeqnarray*}
+    avec $$\forall q, \quad \sigma_q = \sum_{i\in S_q} x_i.$$
+    $b_M$ est donc une forme quadratique à signature lorentzienne, d'où le résultat. 
+\end{preuve}

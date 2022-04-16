@@ -1,0 +1,159 @@
+\section{Théorie des polynômes lorentziens}
+\subsection{Définitions et premières propriétés}
+\begin{definition}
+    On définit $\slnd{0} = \Pos_{n}^{0}$, $\slnd{1} = \Pos_{n}^{1}$ et
+    \[
+        \slnd{2} = \ens{f \in \Pos_{n}^{2}}{\middle|}{\Hess_f \in \gl_{n}(\R) \text{ et } \module{\Sp(\Hess_f) \cap \R_{>0}} = 1}.
+    \]
+    Autrement dit, $\slnd{2}$ est l'ensemble des formes quadratiques non dégénérées à coefficients strictement positifs ayant exactement une valeur propre strictement positive (ie. de signature $(+, -, \ldots, -)$).
+    Pour $d > 2$, on définit $\slnd{d}$ récursivement par
+    \[
+        \slnd{d} = \ens{f \in \Pos_{n}^{d}}{\middle|}{\forall i \in [n], \quad \partial_i f \in \slnd{d-1}}.
+    \]
+    $\slnd{d}$ est l'ensemble des polynômes strcitement lorentziens. Les polynômes lorentziens sont définis comme les limites de polynômes strictement lorentziens.
+\end{definition}
+
+Le résultat central de cette partie est que l'ensemble des polynômes lorentziens de degré $d > 2$ est 
+\[
+    \lnd{d} := \ens{f \in \Mcv_n^d}{\middle|}{\forall i, \partial_i f \in \lnd{d-1}}
+\]
+et que $\lnd{2}$ est l'ensemble des formes quadratiques à coefficients positifs possédant au plus une valeur propre strictement positive. $\Mcv_n^d$ désigne l'enemble des polynômes à coefficients positifs dont le support est M-convexe. Plus précisément, le support d'un polynôme est l'ensemble des $\alpha \in \N^{n}$ tel que le monôme $x^{\alpha}$ possède un coefficient non nul. Un sous ensemble $J$ de $\N^{n}$ est M-convexe si
+\[
+    \forall \alpha, \beta \in J, \quad \alpha_i > \beta_i \implies \exists j \in [n], \beta_j > \alpha_j \text{ tel que } \alpha - e_i + e_j \in J
+\]
+où $(e_1, \ldots, e_n)$ désigne la base canonique de $\R^{n}$. De manière équivalente, $J$ est M-convexe si 
+\[
+    \forall \alpha, \beta \in J, \quad \alpha_i > \beta_i \implies \exists j \in [n], \beta_j > \alpha_j \text{ tel que } \alpha - e_i + e_j \in J \text{ et } \beta - e_j + e_i \in J.
+\]
+
+Ce résultat donne le critère pratique que l'on utilisera pour montrer qu'un polynôme est lorentzien. Avec l'\thref{exemple fondamental}(\ref{2 ex fonda}), il constitue donc un résultat clé pour montrer des inégalités de log-concavité.
+
+Commençons par un résultat attendu, qui est une conséquence du \autoref{sec:stable}.
+
+\begin{proposition}
+    Tout polynôme de $\St_{n}^{d}$ strictement stable est strictement lorentzien et $\St_{n}^{d} \subset \lnd{d}$.
+\end{proposition}
+
+\begin{preuve}
+    En vertu du \thref{thm de nuij}, il suffit de montrer que tout polynôme de $\St_{n}^{d}$ strictement stable est strictement lorentzien. On se ramène au cas $d = 2$ grâce au \thref{derivation open map strictement stable}. Pour $d = 2$, cela provient du \thref{lemme ln2} qui suit.
+\end{preuve}
+
+\begin{example}[Fondamental]\label{exemple fondamental}
+    \label{lorentzien deux variables}
+    \begin{enumerate}
+        \item $\det(x_1A_1 + \cdots + x_n A_n)$ avec $A_1, \ldots, A_n$ des matrices définies positives est un polynôme stable, donc lorentzien.
+        \item \label{2 ex fonda} Le polynôme
+        \[
+            f(x) = \sum_{k = 0}^{d}a_k x_1^{k}x_2^{n-k}
+        \]
+        est strictement lorentzien si et seulement si la suite $(a_k)$ est strictement ultra log-concave. Nous utiliserons cet exemple dans la suite pour démontrer des inégalités de log-concavité. On peut construire des polynômes de la forme de $f$ qui sont lorentziens mais pas stables.
+    \end{enumerate}
+\end{example}
+
+\begin{lemma}
+    \label{lemme ln2}
+    Soit $f \in \Pos_{n}^{2}$ Les condittions suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $\Hess_f$ est de signature lorentzienne
+        \item $f \in \slnd{2}$
+        \item $\forall u \in \R_{\geq 0}^{n} \setminus \left\{ 0 \right\}, \forall v \in \R^{n} \text{ non colinéaire à } u, \quad f(tu - v)$ possède deux racines réelles distinctes.
+        \item $f$ est strictement stable.
+    \end{enumerate}
+\end{lemma}
+
+\begin{preuve}
+    Le \thref{thm hyper stable} montre l'équivalence entre les conditions \emph{3} et \emph{4}. On montre l'équivalence entre \emph{2} et \emph{3}. Supposons (\emph{2}). Pour $u \in \R_{\geq 0}^{n}\setminus \left\{ 0 \right\}$, $u^{T}\Hess_f u > 0$. D'après le principe d'entrelacement de Cauchy, pour tout $v$ non proportionnel à $u$, la restriction de $\Hess_f$ au plan engendré par $(u,v)$ est de signature $(+, -)$. On en déduit
+    \[
+        \det \begin{pmatrix}
+            u^{T}\Hess_f u & u^{T}\Hess_f v\\
+            u^{T}\Hess_f v & v^{T}\Hess_f v
+        \end{pmatrix}
+        = (u^{T}\Hess_f u)(v^{T}\Hess_f v) - (u^{T}\Hess_f v)^{2} < 0.
+    \] 
+    Or le discriminant du polynôme $\frac{1}{2}f(tu -v)$ vaut $(u^{T}\Hess_f u)(v^{T}\Hess_f v) - (u^{T}\Hess_f v)^{2}$.
+
+    Réciproquement, si $f(tu -v)$ possède deux racines réelles distinctes pour tout $v$ non colinéaire à $u$, $\Hess_f$ est négativement définie sur l'hyperplan 
+    \[
+        \ens{v \in \R^{n}}{\middle|}{u^{T}\Hess_f v = 0}.
+    \]
+    Or $f$ est à coefficients strictement positifs, donc $u^{T}\Hess_f u > 0$. $f$ est donc de signature lorentzienne.
+\end{preuve}
+
+\subsection{Relations de Hodge-Riemann pour les polynômes lorentziens}
+$f$ désigne un élément de $\hnd$ à coefficients $\geq 0$. Le théorème suivant est un sens de la caractérisation des polynômes 
+
+\begin{theorem}[\cite{brändén2021lorentzian}]\label{adh sldn}
+    L'adhérence de $\slnd{d}$ dans $\hnd$ contient $\lnd{d}$.
+\end{theorem}
+
+\begin{proposition}\label{proposition hessienne stable}
+    Si $f \in \St_{n}^{d}\setminus \left\{ 0 \right\}$, alors $\Hess_f(x)$ possède une unique valeur propre strcitement positive pour tout $x \in \R_{>0}^{n}$. Si $f$ est de plus strictement stable, alors $\Hess_f(x)$ est inversible.
+\end{proposition}
+
+\begin{preuve}
+    Soit $x \in \R_{>0}^{n}$. Par la preuve du \thref{lemme ln2}, $\Hess_f$ possède exactement une valeur propre strictement positive si et seulement si la forme quadratique en $z$ suivante est stable :
+    \[
+        z^{T}\Hess_f(x) z = \sum_{1 \leq i, j\leq n}z_i z_j\partial_i\partial_j f(x).
+    \]
+    Or ce polynôme est la partie quadratique du polynôme stable à coefficients positifs $f(z+x)$, qui est donc stable d'après \cite[Lemma 4.16]{borcea2008negative}.
+
+    De plus, si $f$ est strictement stable, alors $f_\varepsilon := f \pm \varepsilon(x_1^{d}+ \cdots + x_n^{d})$ est stable pour $\varepsilon > 0$ assez petit.D'après \thref{adh sldn}, la matrice
+    \[
+        \Hess_{f_\varepsilon}(x) = \Hess_f (x) \pm d(d-1)\varepsilon \diag(x_1^{d-2}, \ldots, x_n^{d-2})
+    \]
+    possède exactement une valeur propre positive pour $\varepsilon$ assre petit, donc $\Hess_f(x)$ est inverible.
+\end{preuve}
+
+\begin{lemma}\label{noyaux}
+    Si $\Hess_{\partial_i f}(x)$ possède une unique valeur propre strictement positive pour tous $i \in [n]$ et $x \in \R_{>0}^{n}$, alors 
+    \[
+        \forall x \in \R_{>0}^{n}, \quad  \ker \Hess_f(x) = \bigcap_{i = 1}^{n} \ker \Hess_{\partial_i f}(x)
+    \]
+\end{lemma}
+
+\begin{preuve}
+    On suppose $d \geq 3$. Soit $x \in \R_{>0}^{n}$. La relation
+    \begin{equation}\label{eq euler}
+        \sum_{i = 1}^{n} x_i \partial_i f = x \cdot \nabla f = \partial_t (f(tx))\vert_{t = 1} = \partial_t (t^{d}f(x))\vert_{t = 1} = df(x)
+    \end{equation}
+    entraine
+    \[
+        (d-2) \Hess_f = \sum_{i = 1}^{n} x_i \Hess_{\partial_i f},
+    \]
+    ce qui donne l'inclusion
+    \[
+        \bigcap_{i = 1}^{n} \ker \Hess_{\partial_i f}(x) \subset \Hess_f(x).
+    \]
+    En appliquant \eqref{eq euler} une nouvelle fois, il vient
+    \[
+        \forall i \in [n], \quad (d-2)e_i^{T} \Hess_f = x^{T}\Hess_{\partial_i f}, 
+    \]
+    et donc si $z$ est dans le noyau de $\Hess_f$, $x^{T}\Hess_{\partial_i f}z = 0$ pour tout $i \in [n]$. Or $x^{T}\Hess_{\partial_i f}x > 0$ puisque $\partial_i f$ est non nulle et possède des coefficients strictement positifs. Comme $\Hess_{\partial_i f}$ possède exactement une valeur propre strictement positive, $\Hess_{\partial_i f}$ est semi-définie négative sur le noyau de $x^{T}\Hess_{\partial_i f}$. En particulier, on a
+    \[
+        z^{T}\Hess_{\partial_i f}z \leq 0, \qquad \text{avec égalité si et seulement si } \Hess_{\partial_i f}z = 0.
+    \]
+    On a donc
+    \[
+        0 = (d-2)z^{T}\Hess_{f}z = \sum_{i = 1}^{n}x_i z^{T}\Hess_{\partial_i f}z.
+    \]
+    Comme tous les termes de la somme sont négatifs, ils sont tous nuls, et donc $\Hess_{\partial_i f}z = 0$ pour tout $i \in [n]$.
+\end{preuve}
+
+\begin{theorem}
+    Soit $f \in \hnd$ avec $d \geq 2$.
+    \begin{enumerate}
+        \item Si $f \in \slnd{d}$, alors $\Hess_f(x)$ est inversible pour tout $x \in \R_{>0}^{n}$.
+        \item Si $f \in \lnd{d}$, alors $\Hess_f(x)$ possède exactement une valeur propre positive pour tout $x \in \R_{>0}^{n}$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{preuve}
+    Par le \thref{adh sldn}, $\lnd{d}$ est dans l'adhérence de $\slnd{d}$. On remarque la hessienne de tout polynôme homogène de degré $d \geq 2$ à coefficients positifs possède au moins une valeur propre strictement positive sur $\R_{>0}^{n}$. On peut donc supposer $f \in \slnd{d}$ dans le deuxième point. On prouve les deux points en même temps par récurrence. Le cas $d = 2$ est immédiat, on suppose donc $d \geq 3$ et le résultat vrai pour $d-1$. Le premier point reste vrai pour $d$ d'apres le \thref{noyaux}. La \thref{proposition hessienne stable} donne le résultat pour les polynômes strictement stables. La connexité de $\slnd{d}$  (par la preuve de \ref{adh sldn}), la continuité des valeurs propres en les coefficients (\thref{lem-continuite_racines}), et le premier point réunis démontrent le deuxième point.
+\end{preuve}
+
+\begin{proposition}
+    Si $\Hess_f(x)$ possède exactement une valeur propre positive pour tout $x \in \R_{>0}^{n}$, alors
+    \[
+        \forall x \in \R_{>0}^{n}, \forall i,j \in [n], \quad f(x)\partial_i\partial_j f(x) \leq 2\left( 1 - \frac{1}{d} \right)\partial_j f(x) \partial_j f (x)
+    \]
+\end{proposition}
